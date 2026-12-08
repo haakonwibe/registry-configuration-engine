@@ -53,7 +53,8 @@ RegistryConfigEngine/
 │   ├── 15-gpo-tattoo-cleanup.json        # Remove stale GPO settings after Intune migration
 │   ├── 16-point-and-print-hardening.json # Point and Print / PrintNightmare hardening
 │   ├── 17-copilot-ai-consumer-features.json # Turn off Copilot, Recall and consumer content
-│   └── 18-zoom-client-hardening.json     # Zoom client SSO/cert hardening + VDI plugin
+│   ├── 18-zoom-client-hardening.json     # Zoom client SSO/cert hardening + VDI plugin
+│   └── 19-entra-sso-auto-accept.json     # Auto-accept the Windows SSO prompt (AADSTS9002341)
 ├── ExamplePackages/                   # Pre-generated Intune script examples
 │   ├── README.md                     # Usage instructions
 │   ├── PreferIPv4-Detect.ps1         # Simple example - detection
@@ -448,6 +449,7 @@ Ready-to-use configuration files in the `Configs/` folder:
 | `16-point-and-print-hardening.json` | Point and Print / PrintNightmare hardening (CVE-2021-34527) |
 | `17-copilot-ai-consumer-features.json` | Turn off Windows Copilot, Recall, Paint AI and Microsoft consumer content |
 | `18-zoom-client-hardening.json` | Zoom client sign-in/certificate hardening and VDI plugin updates |
+| `19-entra-sso-auto-accept.json` | Auto-accept the Windows "Continue to sign in?" SSO prompt (fixes AADSTS9002341) |
 
 ## 🔭 Future Enhancements
 

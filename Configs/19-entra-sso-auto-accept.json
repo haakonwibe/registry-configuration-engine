@@ -1,0 +1,33 @@
+{
+  "$schema": "https://alttabtowork.com/schemas/registry-config-v1.json",
+  "version": "1.0",
+  "author": "Haakon Wibe",
+  "description": "Auto-accept the Windows 'Continue to sign in?' SSO prompt on managed devices - resolves AADSTS9002341 ('User is required to permit SSO') in Microsoft 365 apps and other apps that sign in through the Windows token broker.",
+  "created": "2026-12-08",
+  "notes": [
+    "Source: Microsoft Learn - Admin control for SSO prompts in Windows (https://learn.microsoft.com/entra/identity/devices/sso-admin-control).",
+    "SYMPTOM: apps that sign in silently through the Web Account Manager (Office, Teams, OneDrive, Company Portal, Windows App) fail with AADSTS9002341 'User is required to permit SSO' (broker error 0xCAA2000C). The token broker needs the user's one-time permission to reuse the Windows sign-in, and a silent token request cannot ask for it.",
+    "CAUSE: in the European Economic Area, Windows no longer signs users in to other Microsoft apps automatically. The first app that uses the Windows account shows a 'Continue to sign in?' prompt. Until the user clicks Continue, silent SSO is refused.",
+    "FIX: AutoAcceptSsoPermission = 1 under HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\AAD accepts that permission on the user's behalf. It does not change the device region or turn off any regional Windows behaviour.",
+    "REQUIREMENTS: Windows 11 24H2 or 25H2 with the July 2026 security update (KB5101650, OS builds 26100.8875 / 26200.8875) or later. Older builds ignore the value. The engine still writes it and reports the device compliant, so check the build when a 'compliant' device still shows the error.",
+    "SCOPE: only managed enterprise devices with Microsoft Entra ID accounts. Personal Microsoft accounts keep the prompt, and so do unmanaged devices.",
+    "Microsoft does not document whether a reboot or sign-out is needed, or whether a user who already clicked 'Don't sign in' is reset. Pilot on an affected device first. If the error persists, sign the user out and back in before widening the rollout.",
+    "Remove any earlier workarounds (IntegratedServicesRegionPolicySet.json edits, ViVeTool overrides) before testing. Otherwise they can hide whether this policy is doing the work."
+  ],
+  "settings": [
+    {
+      "name": "Auto-accept SSO permission",
+      "description": "Accept the Windows SSO permission prompt on the user's behalf so silent token requests succeed instead of failing with AADSTS9002341.",
+      "scope": "Machine",
+      "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AAD",
+      "action": "Set",
+      "values": [
+        {
+          "name": "AutoAcceptSsoPermission",
+          "type": "DWord",
+          "data": 1
+        }
+      ]
+    }
+  ]
+}
